@@ -40,6 +40,11 @@ Uma espécie entra no pacote de uma região com **5 ou mais observações** lá,
 um: Rolland 1841 (domínio público), Reis e Baptista 2020 (CC BY 4.0) e os almanaques. Leva também «O que diziam os antigos»: Lunário Perpétuo (1857) e Reportório dos Tempos (1594),
 em domínio público, passados para português de hoje.
 
+## Navegação (`docs/navegacao.json`)
+
+As 47 barras (nome e posição aproximada), as rias e canais que mudam, com o fundo que o plano de dragagens da DGRM quer
+manter, e as páginas oficiais. **Não serve para navegar.** O estado das barras não está aqui: a app lê-o na Autoridade Marítima.
+
 ## Saberes da planta (`docs/saberes.json`)
 
 Um só ficheiro para o país: o que a tradição dizia de cada planta, o que a ciência sabe e o que é
