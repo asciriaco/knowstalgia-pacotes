@@ -37,7 +37,8 @@ Uma espécie entra no pacote de uma região com **5 ou mais observações** lá,
 ## Sabedoria (`docs/sabedoria.json`)
 
 170 provérbios da terra, do mar e do tempo (por mês, por festa ou para todo o ano) e 18 sinais do céu, com a fonte de cada
-um: Rolland 1841 (domínio público), Reis e Baptista 2020 (CC BY 4.0) e os almanaques.
+um: Rolland 1841 (domínio público), Reis e Baptista 2020 (CC BY 4.0) e os almanaques. Leva também «O que diziam os antigos»: Lunário Perpétuo (1857) e Reportório dos Tempos (1594),
+em domínio público, passados para português de hoje.
 
 ## Saberes da planta (`docs/saberes.json`)
 
