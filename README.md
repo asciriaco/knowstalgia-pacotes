@@ -8,8 +8,9 @@ Servidos pelo GitHub Pages: `https://asciriaco.github.io/knowstalgia-pacotes/reg
 (lista em [`docs/indice.json`](docs/indice.json)). Refeitos no dia 3 de cada mês
 ([`mensal.yml`](.github/workflows/mensal.yml)).
 
-**Este repositório só tem dados abertos.** Nada dos almanaques (Borda d'Água, Seringador) vem para
-aqui — isso vive num repositório privado.
+**Nunca vem para aqui o texto dos almanaques** (Borda d'Água, Seringador): esse vive num repositório privado. O que os
+pacotes levam deles são factos (o trabalho, o mês, a fase da Lua), provérbios populares e sinais do céu escritos por
+palavras nossas, sempre com a edição de onde vêm.
 
 ## Formato (versão 1)
 
@@ -32,6 +33,11 @@ aqui — isso vive num repositório privado.
 
 Uma espécie entra no pacote de uma região com **5 ou mais observações** lá, e no catálogo com
 **10 ou mais** em Portugal.
+
+## Sabedoria (`docs/sabedoria.json`)
+
+170 provérbios da terra, do mar e do tempo (por mês, por festa ou para todo o ano) e 18 sinais do céu, com a fonte de cada
+um: Rolland 1841 (domínio público), Reis e Baptista 2020 (CC BY 4.0) e os almanaques.
 
 ## Saberes da planta (`docs/saberes.json`)
 
