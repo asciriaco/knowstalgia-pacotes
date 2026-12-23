@@ -8,9 +8,9 @@ Servidos pelo GitHub Pages: `https://asciriaco.github.io/knowstalgia-pacotes/reg
 (lista em [`docs/indice.json`](docs/indice.json)). Refeitos no dia 3 de cada mês
 ([`mensal.yml`](.github/workflows/mensal.yml)).
 
-**Nunca vem para aqui o texto dos almanaques** (Borda d'Água, Seringador): esse vive num repositório privado. O que os
+**Nunca vem para aqui o texto dos almanaques populares**: esse vive num repositório privado. O que os
 pacotes levam deles são factos (o trabalho, o mês, a fase da Lua), provérbios populares e sinais do céu escritos por
-palavras nossas, sempre com a edição de onde vêm.
+palavras nossas.
 
 ## Formato (versão 1)
 
