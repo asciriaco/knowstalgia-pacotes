@@ -1,0 +1,403 @@
+{
+ "Acacia dealbata": {
+  "en": "silver wattle",
+  "es": "mimosa"
+ },
+ "Acacia melanoxylon": {
+  "en": "Australian blackwood",
+  "es": "acacia negra"
+ },
+ "Apis mellifera": {
+  "en": "honey bee",
+  "es": "abeja melífera"
+ },
+ "Arbutus unedo": {
+  "en": "strawberry tree",
+  "es": "madroño"
+ },
+ "Arum italicum": {
+  "en": "Italian lords-and-ladies",
+  "es": "aro"
+ },
+ "Arundo donax": {
+  "en": "giant reed",
+  "es": "caña"
+ },
+ "Bidens aurea": {
+  "es": ""
+ },
+ "Bos taurus": {
+  "en": "domestic cattle",
+  "es": "vaca"
+ },
+ "Bubulcus ibis": {
+  "en": "cattle egret",
+  "es": "garcilla bueyera"
+ },
+ "Bufo spinosus": {
+  "en": "spiny toad",
+  "es": "sapo común"
+ },
+ "Calendula arvensis": {
+  "en": "field marigold",
+  "es": "caléndula silvestre"
+ },
+ "Calluna vulgaris": {
+  "en": "heather",
+  "es": "brezo común"
+ },
+ "Capreolus capreolus": {
+  "en": "roe deer",
+  "es": "corzo"
+ },
+ "Carpobrotus edulis": {
+  "en": "hottentot fig",
+  "es": "uña de gato"
+ },
+ "Cisticola juncidis": {
+  "en": "zitting cisticola",
+  "es": "cistícola buitrón"
+ },
+ "Cistus albidus": {
+  "en": "grey-leaved rock-rose",
+  "es": "jara blanca"
+ },
+ "Cistus crispus": {
+  "en": "curled-leaved rock-rose",
+  "es": "jaguarzo rizado"
+ },
+ "Cistus ladanifer": {
+  "en": "gum rock-rose",
+  "es": "jara pringosa"
+ },
+ "Cistus monspeliensis": {
+  "en": "Montpellier rock-rose",
+  "es": "jaguarzo negro"
+ },
+ "Cistus salviifolius": {
+  "en": "sage-leaved rock-rose",
+  "es": "jaguarzo morisco"
+ },
+ "Colias croceus": {
+  "en": "clouded yellow",
+  "es": "amarilla"
+ },
+ "Convolvulus arvensis": {
+  "en": "field bindweed",
+  "es": "correhuela"
+ },
+ "Cornu aspersum": {
+  "en": "garden snail",
+  "es": "caracol común"
+ },
+ "Cortaderia selloana": {
+  "en": "pampas grass",
+  "es": "hierba de la Pampa"
+ },
+ "Crataegus monogyna": {
+  "en": "hawthorn",
+  "es": "majuelo"
+ },
+ "Crithmum maritimum": {
+  "en": "rock samphire",
+  "es": "hinojo marino"
+ },
+ "Curruca melanocephala": {
+  "en": "Sardinian warbler",
+  "es": "curruca cabecinegra"
+ },
+ "Cymbalaria muralis": {
+  "en": "ivy-leaved toadflax",
+  "es": "cimbalaria"
+ },
+ "Danaus plexippus": {
+  "en": "monarch",
+  "es": "mariposa monarca"
+ },
+ "Daphne gnidium": {
+  "en": "flax-leaved daphne",
+  "es": "torvisco"
+ },
+ "Daucus carota": {
+  "en": "wild carrot",
+  "es": "zanahoria silvestre"
+ },
+ "Digitalis purpurea": {
+  "en": "foxglove",
+  "es": "dedalera"
+ },
+ "Dioscorea communis": {
+  "en": "black bryony",
+  "es": "nueza negra"
+ },
+ "Dittrichia viscosa": {
+  "en": "sticky fleabane",
+  "es": "olivarda"
+ },
+ "Dolichandra unguis-cati": {
+  "es": ""
+ },
+ "Drimia maritima": {
+  "en": "sea squill",
+  "es": "cebolla albarrana"
+ },
+ "Echium plantagineum": {
+  "en": "purple viper's bugloss",
+  "es": "viborera"
+ },
+ "Egretta garzetta": {
+  "en": "little egret",
+  "es": "garceta común"
+ },
+ "Equus caballus": {
+  "en": "horse",
+  "es": "caballo"
+ },
+ "Erica arborea": {
+  "en": "tree heath",
+  "es": "brezo blanco"
+ },
+ "Eristalis tenax": {
+  "en": "drone fly",
+  "es": "mosca abeja"
+ },
+ "Eucalyptus globulus": {
+  "en": "blue gum",
+  "es": "eucalipto blanco"
+ },
+ "Felis catus": {
+  "en": "cat",
+  "es": "gato"
+ },
+ "Foeniculum vulgare": {
+  "en": "fennel",
+  "es": "hinojo"
+ },
+ "Fraxinus angustifolia": {
+  "en": "narrow-leaved ash",
+  "es": "fresno de hoja estrecha"
+ },
+ "Galactites tomentosus": {
+  "en": "purple milk thistle",
+  "es": "cardota"
+ },
+ "Glebionis coronaria": {
+  "en": "crown daisy",
+  "es": "santimonia"
+ },
+ "Hypericum perforatum": {
+  "en": "St John's wort",
+  "es": "hipérico"
+ },
+ "Iphiclides feisthamelii": {
+  "en": "Iberian scarce swallowtail",
+  "es": "chupaleche"
+ },
+ "Lavandula pedunculata": {
+  "en": "Spanish lavender",
+  "es": "cantueso"
+ },
+ "Lucanus cervus": {
+  "en": "stag beetle",
+  "es": "ciervo volante"
+ },
+ "Lysimachia arvensis": {
+  "en": "scarlet pimpernel",
+  "es": "murajes"
+ },
+ "Mantis religiosa": {
+  "en": "European mantis",
+  "es": "santateresa"
+ },
+ "Mauremys leprosa": {
+  "en": "Iberian pond turtle",
+  "es": "galápago leproso"
+ },
+ "Mentha suaveolens": {
+  "en": "apple mint",
+  "es": "mastranzo"
+ },
+ "Muscari comosum": {
+  "en": "tassel hyacinth",
+  "es": "nazareno"
+ },
+ "Myrtus communis": {
+  "en": "common myrtle",
+  "es": "mirto"
+ },
+ "Nerium oleander": {
+  "en": "oleander",
+  "es": "adelfa"
+ },
+ "Oenanthe crocata": {
+  "en": "hemlock water-dropwort",
+  "es": "nabo del diablo"
+ },
+ "Oenothera rosea": {
+  "es": ""
+ },
+ "Orchis italica": {
+  "en": "naked man orchid",
+  "es": "orquídea italiana"
+ },
+ "Oxalis corniculata": {
+  "es": ""
+ },
+ "Oxalis pes-caprae": {
+  "en": "Bermuda buttercup",
+  "es": "vinagrera"
+ },
+ "Papilio machaon": {
+  "en": "swallowtail",
+  "es": "macaón"
+ },
+ "Pararge aegeria": {
+  "en": "speckled wood",
+  "es": "mariposa de los muros"
+ },
+ "Persicaria capitata": {
+  "en": "pink knotweed"
+ },
+ "Phillyrea angustifolia": {
+  "en": "narrow-leaved mock privet",
+  "es": "labiérnago"
+ },
+ "Phytolacca americana": {
+  "en": "pokeweed",
+  "es": "hierba carmín"
+ },
+ "Pieris brassicae": {
+  "en": "large white",
+  "es": "blanca de la col"
+ },
+ "Pieris rapae": {
+  "en": "small white",
+  "es": "blanquita de la col"
+ },
+ "Pinus pinaster": {
+  "en": "maritime pine",
+  "es": "pino resinero"
+ },
+ "Pipistrellus kuhlii": {
+  "en": "Kuhl's pipistrelle",
+  "es": "murciélago de borde claro"
+ },
+ "Pistacia lentiscus": {
+  "en": "mastic tree",
+  "es": "lentisco"
+ },
+ "Plantago lanceolata": {
+  "en": "ribwort plantain",
+  "es": "llantén menor"
+ },
+ "Prunella vulgaris": {
+  "en": "selfheal",
+  "es": "consuelda menor"
+ },
+ "Prunus persica": {
+  "en": "peach",
+  "es": "melocotonero"
+ },
+ "Psammodromus algirus": {
+  "en": "large psammodromus",
+  "es": "lagartija colilarga"
+ },
+ "Pteridium aquilinum": {
+  "en": "bracken",
+  "es": "helecho común"
+ },
+ "Quercus faginea": {
+  "en": "Portuguese oak",
+  "es": "quejigo"
+ },
+ "Quercus rotundifolia": {
+  "en": "holm oak",
+  "es": "encina"
+ },
+ "Rana iberica": {
+  "en": "Iberian frog",
+  "es": "rana patilarga"
+ },
+ "Rattus rattus": {
+  "en": "black rat",
+  "es": "rata negra"
+ },
+ "Rhamnus alaternus": {
+  "en": "Mediterranean buckthorn",
+  "es": "aladierno"
+ },
+ "Rubia peregrina": {
+  "en": "wild madder",
+  "es": "rubia silvestre"
+ },
+ "Rubus ulmifolius": {
+  "en": "bramble",
+  "es": "zarzamora"
+ },
+ "Ruscus aculeatus": {
+  "en": "butcher's broom",
+  "es": "rusco"
+ },
+ "Salamandra salamandra": {
+  "en": "fire salamander",
+  "es": "salamandra común"
+ },
+ "Salvia rosmarinus": {
+  "en": "rosemary",
+  "es": "romero"
+ },
+ "Sherardia arvensis": {
+  "en": "field madder"
+ },
+ "Smilax aspera": {
+  "en": "common smilax",
+  "es": "zarzaparrilla"
+ },
+ "Sonchus oleraceus": {
+  "en": "common sowthistle",
+  "es": "cerraja"
+ },
+ "Tradescantia fluminensis": {
+  "en": "small-leaf spiderwort"
+ },
+ "Trifolium angustifolium": {
+  "en": "narrow-leaved crimson clover",
+  "es": "trébol de hoja estrecha"
+ },
+ "Triturus marmoratus": {
+  "en": "marbled newt",
+  "es": "tritón jaspeado"
+ },
+ "Umbilicus rupestris": {
+  "en": "navelwort",
+  "es": "ombligo de Venus"
+ },
+ "Vanessa atalanta": {
+  "en": "red admiral",
+  "es": "vulcana"
+ },
+ "Vanessa cardui": {
+  "en": "painted lady",
+  "es": "cardera"
+ },
+ "Viburnum tinus": {
+  "en": "laurustinus",
+  "es": "durillo"
+ },
+ "Vicia sativa": {
+  "en": "common vetch",
+  "es": "veza"
+ },
+ "Vulpes vulpes": {
+  "en": "red fox",
+  "es": "zorro"
+ },
+ "Zantedeschia aethiopica": {
+  "en": "arum lily",
+  "es": "cala"
+ },
+ "Zerynthia rumina": {
+  "en": "Spanish festoon",
+  "es": "arlequín"
+ }
+}

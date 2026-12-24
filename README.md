@@ -45,6 +45,13 @@ em domínio público, passados para português de hoje.
 As 47 barras (nome e posição aproximada), as rias e canais que mudam, com o fundo que o plano de dragagens da DGRM quer
 manter, e as páginas oficiais. **Não serve para navegar.** O estado das barras não está aqui: a app lê-o na Autoridade Marítima.
 
+## Espanhol e inglês (`docs/linguas/{es,en}.json`)
+
+`{"versao": 1, "textos": {português: tradução}, "nomes": {nome científico: nome comum}}`. Os pacotes são só em português; a app
+põe isto por cima. Um texto sem tradução aparece em português e uma espécie sem nome aparece com o científico.
+Os textos editam-se em `linguas/`; os nomes vêm da Wikidata e do GBIF (`pipelines/linguas.py`), com emendas em
+`nomes/linguas_corrigidos.json`. ⚠ Ao mudar um texto num pacote, muda-se também a chave em `linguas/`, senão volta ao português.
+
 ## Saberes da planta (`docs/saberes.json`)
 
 Um só ficheiro para o país: o que a tradição dizia de cada planta, o que a ciência sabe e o que é

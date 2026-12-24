@@ -99,3 +99,29 @@ def test_escolher_nome_portugues():
           {"vernacularName": "cartaxo-comum", "language": "por", "source": "b"},
           {"vernacularName": "cartaxo", "language": "por", "source": "c"}]
     assert escolher(v2, "Saxicola rubicola") == "cartaxo-comum"  # 2 fontes, grafia com hífen
+
+
+def test_nomes_noutras_linguas():
+    from linguas import escolher, forma, mais_dito, minusculas_es
+    assert escolher("Turdus merula", "Turdus merula", ["mirlo", "mirlo común"]) == "mirlo"
+    assert escolher("Curruca iberiae", "Sylvia iberiae", []) is None  # um sinónimo científico não é nome comum
+    assert forma("Mirlo Común", "es") == "mirlo Común" and forma("great tit", "en") == "Great tit"
+    assert mais_dito(["Lavandera Blanca", "Lavandera blanca", "Aguzanieves"], "Motacilla alba", "es").lower() == "lavandera blanca"
+    assert mais_dito([], "Motacilla alba", "es") is None
+    m = minusculas_es({"a": "lavandera Blanca", "b": "topillo de Cabrera", "c": "pico de Coral", "d": "serpiente coral"})
+    assert m == {"a": "lavandera blanca", "b": "topillo de Cabrera", "c": "pico de coral", "d": "serpiente coral"}
+
+
+def test_nome_de_dois_generos_nao_serve():
+    from linguas import sem_ambiguos
+    n = {"Arnica montana": "árnica", "Oenothera rosea": "Árnica", "Urtica urens": "ortiga", "Urtica dioica": "ortiga"}
+    assert sem_ambiguos(n) == {"Urtica urens": "ortiga", "Urtica dioica": "ortiga"}
+    assert sem_ambiguos(n, {"Arnica montana"})["Arnica montana"] == "árnica"
+
+
+def test_textos_das_duas_linguas_batem_certo():
+    import json
+    from pathlib import Path
+    es, en = (json.loads((Path(__file__).parents[1] / "linguas" / f"{g}.json").read_text(encoding="utf-8")) for g in ("es", "en"))
+    assert es.keys() == en.keys() and len(es) > 1200
+    assert all(v.strip() for d in (es, en) for v in d.values())

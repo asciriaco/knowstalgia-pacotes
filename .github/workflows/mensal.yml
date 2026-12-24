@@ -35,6 +35,9 @@ jobs:
       - name: montar os pacotes
         working-directory: pipelines
         run: python -u montar.py ../brutos ../docs ../nomes/vernaculos_gbif.json
+      - name: espanhol e inglês (Wikidata; o GBIF completa aos poucos)
+        working-directory: pipelines
+        run: python -u linguas.py ../docs 1200
       - name: publicar
         run: |
           git config user.name "knowstalgia-bot"
