@@ -30,7 +30,7 @@ def chaves(pesca, horta):
     ks = {str(k) for k in pesca["por_especie"]}
     for t in pesca["tamanhos"] + pesca["interiores"]["especies"] + pesca["ludica"]["proibidas"]:
         ks |= {str(x["chave"]) for x in t["taxa"]}
-    ks |= {str(e["gbif"]) for e in pesca["indice"]["especies"] + pesca["dieta"]}
+    ks |= {str(e["gbif"]) for e in pesca["indice"]["especies"] + pesca["dieta"] + pesca["zonas"]["especies"]}
     return ks, {c["id"]: str(c["gbif"]) if c.get("gbif") else None for c in horta["culturas"]}
 
 
