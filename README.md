@@ -45,6 +45,11 @@ em domínio público, passados para português de hoje.
 As 47 barras (nome e posição aproximada), as rias e canais que mudam, com o fundo que o plano de dragagens da DGRM quer
 manter, e as páginas oficiais. **Não serve para navegar.** O estado das barras não está aqui: a app lê-o na Autoridade Marítima.
 
+## Licenças (`docs/licencas.json`)
+
+Que licença, registo ou comunicação pede cada prática no continente, com preços, onde se trata e a lei. `verificado` é o dia em que
+se leu a lei. Confirmar sempre no serviço oficial.
+
 ## Espanhol e inglês (`docs/linguas/{es,en}.json`)
 
 `{"versao": 1, "textos": {português: tradução}, "nomes": {nome científico: nome comum}}`. Os pacotes são só em português; a app
