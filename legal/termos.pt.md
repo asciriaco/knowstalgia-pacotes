@@ -1,5 +1,5 @@
 # Termos e Condições da Almanact
-Em vigor desde 24 de dezembro de 2026
+Em vigor desde 25 de dezembro de 2026
 
 Ao usares a Almanact aceitas estes termos. Se alguma coisa não for clara, escreve para [appalmanact@gmail.com](mailto:appalmanact@gmail.com).
 
@@ -27,7 +27,7 @@ Os tamanhos mínimos, os defesos, os limites e as outras regras são resumos fei
 Segue as quantidades, os tempos e os avisos de cada receita tal como estão. Uma conserva mal feita pode causar doenças graves, como o botulismo.
 
 ## 7. Horta e campo
-Os avisos de geada, rega, pragas e datas são estimativas. A app não recomenda produtos nem doses. Se tratares as plantas, segue o rótulo do produto e a lei.
+Os avisos de geada, rega, pragas e datas são estimativas. A app mostra que substâncias estavam autorizadas no registo oficial (DGAV) no dia indicado, mas não aconselha marcas nem doses, e o registo pode ter mudado. Antes de tratares as plantas, confirma no registo e segue o rótulo do produto e a lei.
 
 ## 8. A tua conta
 A conta é facultativa e é para quem tem 13 anos ou mais. Guarda bem o acesso ao teu email, porque é por ele que se entra. Podes apagar a conta quando quiseres, na app ou [nesta página](apagar-conta.html). O que guardas na conta continua a ser teu.

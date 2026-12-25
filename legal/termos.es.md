@@ -1,5 +1,5 @@
 # Términos y Condiciones de Almanact
-En vigor desde el 24 de diciembre de 2026
+En vigor desde el 25 de diciembre de 2026
 
 Al usar Almanact aceptas estos términos. Si algo no está claro, escribe a [appalmanact@gmail.com](mailto:appalmanact@gmail.com).
 
@@ -27,7 +27,7 @@ Las tallas mínimas, las vedas, los límites y las demás normas son resúmenes 
 Sigue las cantidades, los tiempos y los avisos de cada receta tal como están. Una conserva mal hecha puede causar enfermedades graves, como el botulismo.
 
 ## 7. Huerta y campo
-Los avisos de helada, riego, plagas y fechas son estimaciones. La app no recomienda productos ni dosis. Si tratas las plantas, sigue la etiqueta del producto y la ley.
+Los avisos de helada, riego, plagas y fechas son estimaciones. La app muestra qué sustancias estaban autorizadas en el registro oficial portugués (DGAV) el día indicado, pero no aconseja marcas ni dosis, y el registro puede haber cambiado. Antes de tratar las plantas, confírmalo en el registro y sigue la etiqueta del producto y la ley.
 
 ## 8. Tu cuenta
 La cuenta es opcional y es para quien tiene 13 años o más, o la edad que marque la ley de tu país. Cuida el acceso a tu email, porque es con él que se entra. Puedes borrar la cuenta cuando quieras, en la app o [en esta página](apagar-conta-es.html). Lo que guardas en la cuenta sigue siendo tuyo.

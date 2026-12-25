@@ -1,5 +1,5 @@
 # Almanact Terms and Conditions
-In force since 24 December 2026
+In force since 25 December 2026
 
 By using Almanact you accept these terms. If anything is unclear, write to [appalmanact@gmail.com](mailto:appalmanact@gmail.com).
 
@@ -27,7 +27,7 @@ Minimum sizes, closed seasons, limits and other rules are summaries of Portugues
 Follow the quantities, times and warnings in each recipe exactly as given. Badly made preserves can cause serious illness, such as botulism.
 
 ## 7. Garden and field
-Frost, watering, pest and date alerts are estimates. The app does not recommend products or doses. If you treat your plants, follow the product label and the law.
+Frost, watering, pest and date alerts are estimates. The app shows which substances were authorised in the official Portuguese register (DGAV) on the date given, but does not advise on brands or doses, and the register may have changed. Before treating your plants, check the register and follow the product label and the law.
 
 ## 8. Your account
 The account is optional and is for people aged 13 or over, or the age set by the law of your country. Look after access to your email, because that is how you sign in. You can delete the account whenever you like, in the app or [on this page](apagar-conta-en.html). What you keep in the account remains yours.
