@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from gbif import UA, Gbif
+from gbif import UA, Gbif, wikidata
 
 RAIZ = Path(__file__).resolve().parents[1]
 LINGUAS = ("es", "en")
@@ -72,22 +72,15 @@ def perguntar(cientificos):
     out, lista = {}, sorted(cientificos)
     for i in range(0, len(lista), LOTE):
         lote = lista[i:i + LOTE]
-        valores = " ".join(json.dumps(c, ensure_ascii=False) for c in lote)
-        q = f"""SELECT ?c ?les ?len ?n WHERE {{
-  VALUES ?c {{ {valores} }}
+        consulta = lambda cs: f"""SELECT ?c ?les ?len ?n WHERE {{
+  VALUES ?c {{ {" ".join(json.dumps(c, ensure_ascii=False) for c in cs)} }}
   ?item wdt:P225 ?c .
   OPTIONAL {{ ?item rdfs:label ?les FILTER(lang(?les) = "es") }}
   OPTIONAL {{ ?item rdfs:label ?len FILTER(lang(?len) = "en") }}
   OPTIONAL {{ ?item wdt:P1843 ?n FILTER(lang(?n) IN ("es", "en")) }}
 }}"""
-        for tentativa in range(5):
-            r = s.post("https://query.wikidata.org/sparql", data={"query": q}, timeout=120)
-            if r.status_code == 200:
-                break
-            time.sleep(20 * (tentativa + 1))
-        r.raise_for_status()
         bruto = {}
-        for b in r.json()["results"]["bindings"]:
+        for b in wikidata(s, consulta, lote):
             d = bruto.setdefault(b["c"]["value"], {"es": [None, []], "en": [None, []]})
             for g in LINGUAS:
                 if f"l{g}" in b:

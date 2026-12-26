@@ -1,4 +1,4 @@
-﻿"""Catálogo das espécies que aparecem na fenologia: grupo, estatuto IUCN, nome português, nome
+"""Catálogo das espécies que aparecem na fenologia: grupo, estatuto IUCN, nome português, nome
 científico e fotografia — com poucos pedidos.
 
 Uso: python especies.py <pasta_brutos> [--grupos]
@@ -19,9 +19,10 @@ from urllib.parse import unquote
 import requests
 
 from fenologia import FILTROS
+import gbif
 from gbif import UA, Gbif
 
-LIMIAR = 10  # observações em Portugal desde 2000: abaixo disto, a espécie não entra no catálogo
+LIMIAR = 10  # observações nas nossas regiões desde 2000: abaixo disto, a espécie não entra no catálogo
 
 # (grupo, nome do táxon no GBIF, categoria) — do mais específico para o mais geral: a 1.ª que bate ganha
 GRUPOS = [
@@ -68,7 +69,7 @@ def grupos(g, chaves):
         if not chave_taxon or m.get("rank") != rank:
             print(f"  ⚠ sem táxon para {nome} ({rank}) — grupo {grupo} fica de fora", flush=True)
             continue
-        _, contagens = g.facetas("speciesKey", taxonKey=chave_taxon, **filtros)
+        _, contagens = g.facetas("speciesKey", LIMIAR, taxonKey=chave_taxon, **filtros)
         n = 0
         for k, _ in contagens:
             if k in chaves and k not in out:
@@ -82,7 +83,7 @@ def iucn(g, chaves):
     filtros = {k: v for k, v in FILTROS.items() if k != "year"}
     out = {}
     for cat in IUCN:
-        _, contagens = g.facetas("speciesKey", iucnRedListCategory=cat, **filtros)
+        _, contagens = g.facetas("speciesKey", LIMIAR, iucnRedListCategory=cat, **filtros)
         for k, _ in contagens:
             if k in chaves:
                 out[k] = cat
@@ -95,22 +96,15 @@ def wikidata(chaves):
     out = {}
     lista = sorted(chaves)
     for i in range(0, len(lista), 300):
-        valores = " ".join(f'"{k}"' for k in lista[i:i + 300])
-        q = f"""SELECT ?gbif ?cientifico ?pt ?ptbr ?imagem WHERE {{
-  VALUES ?gbif {{ {valores} }}
+        consulta = lambda ks: f"""SELECT ?gbif ?cientifico ?pt ?ptbr ?imagem WHERE {{
+  VALUES ?gbif {{ {" ".join(json.dumps(k) for k in ks)} }}
   ?item wdt:P846 ?gbif .
   OPTIONAL {{ ?item wdt:P225 ?cientifico }}
   OPTIONAL {{ ?item rdfs:label ?pt FILTER(lang(?pt) = "pt") }}
   OPTIONAL {{ ?item rdfs:label ?ptbr FILTER(lang(?ptbr) = "pt-br") }}
   OPTIONAL {{ ?item wdt:P18 ?imagem }}
 }}"""
-        for tentativa in range(5):
-            r = s.post("https://query.wikidata.org/sparql", data={"query": q}, timeout=120)
-            if r.status_code == 200:
-                break
-            time.sleep(30 * (tentativa + 1))
-        r.raise_for_status()
-        for b in r.json()["results"]["bindings"]:
+        for b in gbif.wikidata(s, consulta, lista[i:i + 300]):
             k = b["gbif"]["value"]
             d = out.setdefault(k, {})
             if "cientifico" in b:

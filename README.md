@@ -1,7 +1,8 @@
 # knowstalgia-pacotes
 
 Os pacotes de dados abertos que a app **Almanact** descarrega: o que anda por aí, mês a mês, em
-cada uma das 20 regiões de Portugal (18 distritos, Açores e Madeira) — aves, plantas, cogumelos,
+cada uma das 20 regiões de Portugal (18 distritos, Açores e Madeira) e em 9 províncias de Espanha (a Galiza e a raia: Corunha,
+Lugo, Ourense, Pontevedra, Zamora, Salamanca, Cáceres, Badajoz e Huelva) — aves, plantas, cogumelos,
 borboletas, peixes e o resto.
 
 Servidos pelo GitHub Pages: `https://asciriaco.github.io/knowstalgia-pacotes/regioes/<regiao>.json`
@@ -32,7 +33,7 @@ palavras nossas.
 - `imagem` — nome de um ficheiro do Wikimedia Commons, ou `null`.
 
 Uma espécie entra no pacote de uma região com **5 ou mais observações** lá, e no catálogo com
-**10 ou mais** em Portugal.
+**10 ou mais** no conjunto das 29 regiões.
 
 ## Sabedoria (`docs/sabedoria.json`)
 
@@ -49,6 +50,12 @@ manter, e as páginas oficiais. **Não serve para navegar.** O estado das barras
 
 Que licença, registo ou comunicação pede cada prática no continente, com preços, onde se trata e a lei. `verificado` é o dia em que
 se leu a lei. Confirmar sempre no serviço oficial.
+
+## Regras de pesca em Espanha (`docs/leis_fora.json`)
+
+Para quem abre a app do outro lado da fronteira: licenças, limites, tamanhos, épocas e horas na Galiza, no Minho internacional e, em
+traços gerais, no resto de Espanha. `ate` é o último dia em que as normas dos rios valem (saem outras todos os anos, em dezembro).
+Monta-se no repositório privado (`knowstalgia-dados/leis_fora`).
 
 ## Zonas de aviso do tempo (`docs/avisos/<país>.json`)
 

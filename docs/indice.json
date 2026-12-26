@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-11-03",
+ "gerado": "2026-12-26",
  "fontes": "Observações: GBIF.org (CC BY 4.0 / CC0 / CC BY-NC, por registo; uso não-comercial). Nomes e fotografias: Wikidata (CC0) e Wikimedia Commons (licença de cada ficheiro).",
  "regioes": [
   {
@@ -14,6 +14,12 @@
    "nome": "Aveiro",
    "especies": 2218,
    "bytes": 271927
+  },
+  {
+   "regiao": "badajoz",
+   "nome": "Badajoz",
+   "especies": 1637,
+   "bytes": 203653
   },
   {
    "regiao": "beja",
@@ -34,6 +40,12 @@
    "bytes": 333945
   },
   {
+   "regiao": "caceres",
+   "nome": "Cáceres",
+   "especies": 2255,
+   "bytes": 277727
+  },
+  {
    "regiao": "castelo-branco",
    "nome": "Castelo Branco",
    "especies": 1933,
@@ -44,6 +56,12 @@
    "nome": "Coimbra",
    "especies": 2838,
    "bytes": 345516
+  },
+  {
+   "regiao": "corunha",
+   "nome": "Corunha",
+   "especies": 2844,
+   "bytes": 347808
   },
   {
    "regiao": "evora",
@@ -64,6 +82,12 @@
    "bytes": 269196
   },
   {
+   "regiao": "huelva",
+   "nome": "Huelva",
+   "especies": 2028,
+   "bytes": 248954
+  },
+  {
    "regiao": "leiria",
    "nome": "Leiria",
    "especies": 2652,
@@ -76,10 +100,28 @@
    "bytes": 395307
   },
   {
+   "regiao": "lugo",
+   "nome": "Lugo",
+   "especies": 2536,
+   "bytes": 308500
+  },
+  {
    "regiao": "madeira",
    "nome": "Madeira",
    "especies": 1450,
    "bytes": 177397
+  },
+  {
+   "regiao": "ourense",
+   "nome": "Ourense",
+   "especies": 1576,
+   "bytes": 193278
+  },
+  {
+   "regiao": "pontevedra",
+   "nome": "Pontevedra",
+   "especies": 2788,
+   "bytes": 340239
   },
   {
    "regiao": "portalegre",
@@ -92,6 +134,12 @@
    "nome": "Porto",
    "especies": 2206,
    "bytes": 270071
+  },
+  {
+   "regiao": "salamanca",
+   "nome": "Salamanca",
+   "especies": 1505,
+   "bytes": 188735
   },
   {
    "regiao": "santarem",
@@ -122,6 +170,12 @@
    "nome": "Viseu",
    "especies": 1621,
    "bytes": 197180
+  },
+  {
+   "regiao": "zamora",
+   "nome": "Zamora",
+   "especies": 1097,
+   "bytes": 140303
   }
  ]
 }

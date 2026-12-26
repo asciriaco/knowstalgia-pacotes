@@ -3,7 +3,7 @@ import pytest
 
 import gbif
 from montar import pacote_regiao
-from regioes import REGIOES
+from regioes import REGIOES, TODAS
 
 
 def feno_sintetico():
@@ -50,8 +50,8 @@ def test_maiusculas_trocadas_e_nomes_corrigidos_com_fonte():
 
 
 def test_20_regioes_com_slugs_unicos():
-    assert len(REGIOES) == 20
-    assert len({s for s, _ in REGIOES.values()}) == 20
+    assert len(REGIOES) == 20 and len(TODAS) == 29
+    assert len({s for s, _ in TODAS.values()}) == 29
 
 
 def test_cliente_recua_quando_o_gbif_pede(monkeypatch):
@@ -151,3 +151,48 @@ def test_zonas_de_aviso_cobrem_os_sitios_conhecidos():
     fr = json.loads((docs / "FR.json").read_text(encoding="utf-8"))["zonas"]
     assert [q["n"] for q in fr.values() if any(dentro(a, 45.76, 4.84) for a in q["p"])] == ["rhone"]
     assert {f.stem for f in docs.glob("*.json")} == set(PAISES)
+
+
+def test_facetas_vem_todas_pagina_a_pagina(monkeypatch):
+    todas = [{"name": str(i), "count": 5000 - i} for i in range(2300)]
+    g = gbif.Gbif(intervalo=0)
+    monkeypatch.setattr(g, "get", lambda _, facetOffset, facetLimit, **k: {
+        "count": 9, "facets": [{"counts": todas[facetOffset:facetOffset + facetLimit]}]})
+    total, c = g.facetas("speciesKey", month=5)
+    assert total == 9 and len(c) == 2300 and c[0] == ("0", 5000)
+    monkeypatch.setattr(g, "get", lambda *_, **k: {"count": 9, "facets": [{"counts": todas[:1000]}]})
+    with pytest.raises(RuntimeError):
+        g.facetas("speciesKey")
+    # já não há quem chegue ao mínimo: para sem pedir o resto
+    pedidos = []
+    monkeypatch.setattr(g, "get", lambda _, facetOffset, facetLimit, **k: pedidos.append(facetOffset) or {
+        "count": 9, "facets": [{"counts": todas[facetOffset:facetOffset + facetLimit]}]})
+    assert len(g.facetas("speciesKey", 4500)[1]) == 501 and pedidos == [0]
+    # mais do que o GBIF deixa ver: falha em vez de cortar
+    monkeypatch.setattr(g, "get", lambda _, facetOffset, **k: {
+        "count": 9, "facets": [{"counts": [{"name": str(facetOffset + i), "count": 50} for i in range(1000)]}]})
+    with pytest.raises(RuntimeError):
+        g.facetas("speciesKey")
+
+
+def test_wikidata_cortada_a_meio():
+    """Um pedido grande volta com o JSON cortado: parte-se ao meio até passar, sem perder nem repetir nada."""
+    class R:
+        def __init__(self, n):
+            self.n, self.status_code = n, 200
+
+        def json(self):
+            if self.n > 2:
+                raise ValueError("cortado")
+            return {"results": {"bindings": list(range(self.n))}}
+
+    class S:
+        pedidos = []
+
+        def post(self, url, data, timeout):
+            self.pedidos.append(data["query"])
+            return R(len(data["query"]))
+
+    s = S()
+    assert len(gbif.wikidata(s, lambda lote: lote, list("abcdefg"), espera=0)) == 7
+    assert "".join(q for q in map("".join, s.pedidos) if len(q) <= 2) == "abcdefg"
