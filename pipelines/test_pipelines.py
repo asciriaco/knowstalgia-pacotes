@@ -125,3 +125,29 @@ def test_textos_das_duas_linguas_batem_certo():
     es, en = (json.loads((Path(__file__).parents[1] / "linguas" / f"{g}.json").read_text(encoding="utf-8")) for g in ("es", "en"))
     assert es.keys() == en.keys() and len(es) > 1200
     assert all(v.strip() for d in (es, en) for v in d.values())
+
+
+def test_zonas_de_aviso_cobrem_os_sitios_conhecidos():
+    """Os contornos simplificados continuam a pôr cada terra na sua zona."""
+    import json
+    from pathlib import Path
+
+    from zonas_avisos import PAISES, simplificar
+
+    assert simplificar([(0, 0), (1, 0.001), (2, 0)]) == [(0, 0), (2, 0)]
+    docs = Path(__file__).parent.parent / "docs" / "avisos"
+
+    def dentro(anel, lat, lon):
+        p, d = [(x / 1000, y / 1000) for x, y in zip(anel[::2], anel[1::2])], False
+        for (x1, y1), (x2, y2) in zip(p, p[1:]):
+            if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+                d = not d
+        return d
+
+    for pais, lat, lon, codigo in [("ES", 42.23, -8.72, "ES215"), ("ES", 42.05, -8.64, "ES217"), ("ES", 42.21, -8.90, "ES849")]:
+        z = json.loads((docs / f"{pais}.json").read_text(encoding="utf-8"))["zonas"]
+        assert [c for c, q in z.items() if any(dentro(a, lat, lon) for a in q["p"])] == [codigo]
+        assert z["ES849"]["mar"] == 1
+    fr = json.loads((docs / "FR.json").read_text(encoding="utf-8"))["zonas"]
+    assert [q["n"] for q in fr.values() if any(dentro(a, 45.76, 4.84) for a in q["p"])] == ["rhone"]
+    assert {f.stem for f in docs.glob("*.json")} == set(PAISES)

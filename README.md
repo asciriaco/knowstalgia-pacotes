@@ -50,6 +50,12 @@ manter, e as páginas oficiais. **Não serve para navegar.** O estado das barras
 Que licença, registo ou comunicação pede cada prática no continente, com preços, onde se trata e a lei. `verificado` é o dia em que
 se leu a lei. Confirmar sempre no serviço oficial.
 
+## Zonas de aviso do tempo (`docs/avisos/<país>.json`)
+
+Contornos simplificados das zonas de aviso de 15 países, para a app saber que avisos valem num sítio fora de Portugal.
+Feitos por `pipelines/zonas_avisos.py` a partir do `geocodes.json` do MeteoAlarm (fonte: EUMETNET – MeteoAlarm,
+https://meteoalarm.org). Refazer quando a app disser «zonas desconhecidas».
+
 ## Espanhol e inglês (`docs/linguas/{es,en}.json`)
 
 `{"versao": 1, "textos": {português: tradução}, "nomes": {nome científico: nome comum}}`. Os pacotes são só em português; a app
