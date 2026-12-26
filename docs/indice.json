@@ -19,7 +19,7 @@
    "regiao": "badajoz",
    "nome": "Badajoz",
    "especies": 1637,
-   "bytes": 203653
+   "bytes": 203707
   },
   {
    "regiao": "beja",
@@ -43,7 +43,7 @@
    "regiao": "caceres",
    "nome": "Cáceres",
    "especies": 2255,
-   "bytes": 277727
+   "bytes": 277805
   },
   {
    "regiao": "castelo-branco",
@@ -61,7 +61,7 @@
    "regiao": "corunha",
    "nome": "Corunha",
    "especies": 2844,
-   "bytes": 347808
+   "bytes": 348013
   },
   {
    "regiao": "evora",
@@ -85,7 +85,7 @@
    "regiao": "huelva",
    "nome": "Huelva",
    "especies": 2028,
-   "bytes": 248954
+   "bytes": 248989
   },
   {
    "regiao": "leiria",
@@ -103,7 +103,7 @@
    "regiao": "lugo",
    "nome": "Lugo",
    "especies": 2536,
-   "bytes": 308500
+   "bytes": 308564
   },
   {
    "regiao": "madeira",
@@ -115,13 +115,13 @@
    "regiao": "ourense",
    "nome": "Ourense",
    "especies": 1576,
-   "bytes": 193278
+   "bytes": 193295
   },
   {
    "regiao": "pontevedra",
    "nome": "Pontevedra",
    "especies": 2788,
-   "bytes": 340239
+   "bytes": 340406
   },
   {
    "regiao": "portalegre",
@@ -139,7 +139,7 @@
    "regiao": "salamanca",
    "nome": "Salamanca",
    "especies": 1505,
-   "bytes": 188735
+   "bytes": 188788
   },
   {
    "regiao": "santarem",
@@ -175,7 +175,7 @@
    "regiao": "zamora",
    "nome": "Zamora",
    "especies": 1097,
-   "bytes": 140303
+   "bytes": 140352
   }
  ]
 }
