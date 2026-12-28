@@ -214,3 +214,14 @@ def test_as_listas_do_brasil_ficam_fora_das_linguas(tmp_path):
     for n in ("lisboa", "br-sp"):
         (tmp_path / "regioes" / f"{n}.json").write_text("{}", encoding="utf-8")
     assert [f.stem for f in regioes_de_ca(tmp_path)] == ["lisboa"]
+
+
+def test_nomes_do_brasil_peconhentos_certos_e_sem_ambiguos():
+    from montar import nomes_br
+    e = {str(i): {"cientifico": c, "nome": n} for i, (c, n) in enumerate([
+        ("Bothrops moojeni", "bopeva"), ("Bothrops atrox", "caiçaca"), ("Xenodon merremii", "boipeva"), ("Micrurus frontalis", None),
+        ("Oxyrhopus guibei", "coral"), ("Pierella nereis", "mariposa"), ("Neogene dynaeus", "mariposa"), ("Manihot carthagenensis", "manihot carthaginensis"),
+        ("Philodryas patagoniensis", "papa-Rato"), ("Dermatonotus muelleri", "sapo-bode, sapo-boi"), ("Tityus serrulatus", "escorpião-amarelo")])}
+    nomes_br(e)
+    assert [x["nome"] for x in e.values()] == ["jararaca", "jararaca (caiçaca)", "boipeva", "coral-verdadeira", "falsa-coral", None, None, None,
+                                               "papa-rato", "sapo-bode", "escorpião-amarelo"]

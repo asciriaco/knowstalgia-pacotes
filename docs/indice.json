@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-26",
+ "gerado": "2026-12-28",
  "fontes": "Observações: GBIF.org (CC BY 4.0 / CC0 / CC BY-NC, por registo; uso não-comercial). Nomes e fotografias: Wikidata (CC0) e Wikimedia Commons (licença de cada ficheiro).",
  "regioes": [
   {
@@ -26,6 +26,168 @@
    "nome": "Beja",
    "especies": 2224,
    "bytes": 270875
+  },
+  {
+   "regiao": "br-ac",
+   "nome": "Acre",
+   "especies": 1154,
+   "bytes": 155422
+  },
+  {
+   "regiao": "br-al",
+   "nome": "Alagoas",
+   "especies": 833,
+   "bytes": 111426
+  },
+  {
+   "regiao": "br-am",
+   "nome": "Amazonas",
+   "especies": 2059,
+   "bytes": 273472
+  },
+  {
+   "regiao": "br-ap",
+   "nome": "Amapá",
+   "especies": 774,
+   "bytes": 105960
+  },
+  {
+   "regiao": "br-ba",
+   "nome": "Bahia",
+   "especies": 2073,
+   "bytes": 272759
+  },
+  {
+   "regiao": "br-ce",
+   "nome": "Ceará",
+   "especies": 1463,
+   "bytes": 186776
+  },
+  {
+   "regiao": "br-df",
+   "nome": "Distrito Federal",
+   "especies": 1463,
+   "bytes": 188391
+  },
+  {
+   "regiao": "br-es",
+   "nome": "Espírito Santo",
+   "especies": 2481,
+   "bytes": 307827
+  },
+  {
+   "regiao": "br-go",
+   "nome": "Goiás",
+   "especies": 1470,
+   "bytes": 192707
+  },
+  {
+   "regiao": "br-ma",
+   "nome": "Maranhão",
+   "especies": 1244,
+   "bytes": 166404
+  },
+  {
+   "regiao": "br-mg",
+   "nome": "Minas Gerais",
+   "especies": 3000,
+   "bytes": 377801
+  },
+  {
+   "regiao": "br-ms",
+   "nome": "Mato Grosso do Sul",
+   "especies": 1188,
+   "bytes": 158158
+  },
+  {
+   "regiao": "br-mt",
+   "nome": "Mato Grosso",
+   "especies": 1891,
+   "bytes": 254544
+  },
+  {
+   "regiao": "br-pa",
+   "nome": "Pará",
+   "especies": 2154,
+   "bytes": 281395
+  },
+  {
+   "regiao": "br-pb",
+   "nome": "Paraíba",
+   "especies": 1096,
+   "bytes": 140311
+  },
+  {
+   "regiao": "br-pe",
+   "nome": "Pernambuco",
+   "especies": 1449,
+   "bytes": 185835
+  },
+  {
+   "regiao": "br-pi",
+   "nome": "Piauí",
+   "especies": 685,
+   "bytes": 91550
+  },
+  {
+   "regiao": "br-pr",
+   "nome": "Paraná",
+   "especies": 2710,
+   "bytes": 341325
+  },
+  {
+   "regiao": "br-rj",
+   "nome": "Rio de Janeiro",
+   "especies": 2996,
+   "bytes": 381820
+  },
+  {
+   "regiao": "br-rn",
+   "nome": "Rio Grande do Norte",
+   "especies": 847,
+   "bytes": 110720
+  },
+  {
+   "regiao": "br-ro",
+   "nome": "Rondônia",
+   "especies": 1155,
+   "bytes": 156833
+  },
+  {
+   "regiao": "br-rr",
+   "nome": "Roraima",
+   "especies": 885,
+   "bytes": 121716
+  },
+  {
+   "regiao": "br-rs",
+   "nome": "Rio Grande do Sul",
+   "especies": 2213,
+   "bytes": 282615
+  },
+  {
+   "regiao": "br-sc",
+   "nome": "Santa Catarina",
+   "especies": 2436,
+   "bytes": 312061
+  },
+  {
+   "regiao": "br-se",
+   "nome": "Sergipe",
+   "especies": 484,
+   "bytes": 63775
+  },
+  {
+   "regiao": "br-sp",
+   "nome": "São Paulo",
+   "especies": 3000,
+   "bytes": 392051
+  },
+  {
+   "regiao": "br-to",
+   "nome": "Tocantins",
+   "especies": 888,
+   "bytes": 123449
   },
   {
    "regiao": "braga",

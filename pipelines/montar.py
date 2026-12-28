@@ -53,6 +53,41 @@ def nome_portugues(nome, cientifico):
     return None if n == c.split(" ")[0] else nome
 
 
+# Peçonhentos do Brasil: o nome do género vem dos materiais do Ministério da Saúde e do Instituto Vital Brazil (guia de bolso).
+# O GBIF chamava «bopeva» (cobra inofensiva) a uma jararaca e «coral» às falsas-corais.
+PECONHENTOS_BR = {"Bothrops": "jararaca", "Bothrocophias": "jararaca", "Crotalus": "cascavel", "Lachesis": "surucucu-pico-de-jaca",
+                  "Micrurus": "coral-verdadeira", "Loxosceles": "aranha-marrom", "Phoneutria": "armadeira", "Lonomia": "taturana"}
+ESPECIES_BR = {"Bothrops atrox": "jararaca (caiçaca)", "Bothrops alternatus": "jararaca (urutu)", "Bothrops jararacussu": "jararacuçu"}
+FALSAS_CORAIS = {"Oxyrhopus", "Erythrolamprus", "Anilius", "Apostolepis"}
+
+
+def nomes_br(especies):
+    """Arruma os nomes do Brasil: os peçonhentos certos, um só nome por espécie e nenhum que sirva a géneros diferentes."""
+    from linguas import sem_ambiguos
+    nomes, certos = {}, set()
+    for e in especies.values():
+        c = e.get("cientifico") or ""
+        g, n = c.split(" ")[0], nome_portugues(e.get("nome"), c)
+        certo = ESPECIES_BR.get(c) or PECONHENTOS_BR.get(g)
+        if not certo and g in FALSAS_CORAIS and n and "coral" in n.lower():
+            certo = "falsa-coral"
+        if not certo and g == "Tityus" and not n:
+            certo = "escorpião"
+        if certo:
+            certos.add(c)
+            nomes[c] = certo
+        elif n:
+            n = re.split(r"[,;/(]", n)[0].strip()
+            ps = n.split(" ")
+            n = " ".join(p if i and ps[i - 1].lower() in ("de", "do", "da", "dos", "das") else p.lower() for i, p in enumerate(ps))
+            # «manihot carthaginensis», «liophis reginae»: latim, não é nome
+            if n and not (len(ps) > 1 and (ps[0].lower() == g.lower() or ps[-1].lower() == c.split(" ")[-1].lower())):
+                nomes[c] = n
+    nomes = sem_ambiguos(nomes, certos)
+    for e in especies.values():
+        e["nome"] = nomes.get(e.get("cientifico") or "")
+
+
 def pacote_regiao(feno, especies, limiar=LIMIAR_REGIAO):
     meses = feno["meses"]
     totais = [meses[str(m)]["total"] for m in range(1, 13)]
@@ -77,6 +112,8 @@ def main():
             if not e.get("nome") and vern.get(k):
                 e["nome"] = vern[k]
     br = do_brasil(brutos)
+    if br:
+        nomes_br(especies)
     minimo = MINIMO_BR if br else MINIMO_ESPECIES
     # a Wikidata e o GBIF erram às vezes («caneleiro» para o sabugueiro): a correção, com fonte, ganha. Só os nomes de cá.
     for k, c in {}.items() if br else carregar_corrigidos(Path(__file__).resolve().parents[1] / "nomes" / "corrigidos.json").items():
