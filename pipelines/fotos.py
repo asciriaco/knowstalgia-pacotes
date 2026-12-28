@@ -31,7 +31,8 @@ def chaves(pesca, horta):
     for t in pesca["tamanhos"] + pesca["interiores"]["especies"] + pesca["ludica"]["proibidas"]:
         ks |= {str(x["chave"]) for x in t["taxa"]}
     ks |= {str(e["gbif"]) for e in pesca["indice"]["especies"] + pesca["dieta"] + pesca["zonas"]["especies"]}
-    return ks, {c["id"]: str(c["gbif"]) if c.get("gbif") else None for c in horta["culturas"]}
+    ks |= {str(e["gbif"]) for e in pesca.get("peixes_br", {}).get("especies", [])}
+    return ks, {c["id"]: str(c["gbif"]) if c.get("gbif") else None for c in horta["culturas"] + horta.get("culturas_br", [])}
 
 
 def limpo(s):
@@ -44,9 +45,13 @@ def creditos(ficheiros):
     s.headers["User-Agent"] = UA
     out, lista = {}, sorted(ficheiros)
     for i in range(0, len(lista), 40):
-        r = s.get("https://commons.wikimedia.org/w/api.php", timeout=60, params={
-            "action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo", "iiprop": "extmetadata",
-            "iiextmetadatafilter": "Artist|LicenseShortName", "titles": "|".join("File:" + f for f in lista[i:i + 40])})
+        for espera in (30, 60, 120, 0):
+            r = s.get("https://commons.wikimedia.org/w/api.php", timeout=60, params={
+                "action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo", "iiprop": "extmetadata",
+                "iiextmetadatafilter": "Artist|LicenseShortName", "titles": "|".join("File:" + f for f in lista[i:i + 40])})
+            if r.status_code != 429 or not espera:
+                break
+            time.sleep(max(espera, int(r.headers.get("Retry-After", 0) or 0)))  # pediram para abrandar
         r.raise_for_status()
         q = r.json()["query"]
         volta = {n["to"]: n["from"] for n in q.get("normalized", [])}
@@ -54,7 +59,7 @@ def creditos(ficheiros):
             m = (p.get("imageinfo") or [{}])[0].get("extmetadata", {})
             nome = volta.get(p["title"], p["title"]).removeprefix("File:")
             out[nome] = (limpo(m.get("Artist", {}).get("value")), limpo(m.get("LicenseShortName", {}).get("value")))
-        time.sleep(1)
+        time.sleep(3)
     return out
 
 
@@ -63,7 +68,8 @@ def montar(ks, culturas, wd, escolhidas, cred):
         autor, lic = cred.get(f, ("", ""))
         return [f, autor, lic] if f and autor and LIVRES.match(lic) else None
 
-    esp = {k: foto(escolhidas["especies"].get(k) or wd.get(k, {}).get("imagem")) for k in sorted(ks, key=int)}
+    # uma escolha vazia tira a fotografia: a da Wikidata é de outra espécie
+    esp = {k: foto(escolhidas["especies"].get(k, wd.get(k, {}).get("imagem"))) for k in sorted(ks, key=int)}
     cul = {c: foto(escolhidas["culturas"].get(c) or wd.get(k, {}).get("imagem")) for c, k in culturas.items()}
     return {"versao": 1, "especies": {k: v for k, v in esp.items() if v}, "culturas": {k: v for k, v in cul.items() if v}}
 

@@ -17,7 +17,9 @@ def test_publicadas():
     d, horta, pesca = ler("fotos.json"), ler("horta.json"), ler("pesca.json")
     for f, autor, lic in [*d["especies"].values(), *d["culturas"].values()]:
         assert f and autor and LIVRES.match(lic), (f, autor, lic)
-    assert set(d["culturas"]) == {c["id"] for c in horta["culturas"]}
+    br = {c["id"] for c in horta["culturas_br"]}
+    assert set(d["culturas"]) - br == {c["id"] for c in horta["culturas"]}
+    assert len(br - set(d["culturas"])) <= 3  # as do Brasil sem fotografia na Wikidata ficam com o desenho
     assert {str(e["gbif"]) for e in pesca["indice"]["especies"]} <= set(d["especies"])
     ks, _ = chaves(pesca, horta)
     assert "1" not in ks and set(d["especies"]) <= ks  # a chave 1 é o reino animal inteiro
