@@ -1,8 +1,13 @@
 {
  "especies": {
   "2403490": "Conger conger 222980675.jpg",
-  "2338660": "",
-  "2338822": ""
+  "2338660": "Pseudoplatystoma corruscans 484851514.jpg",
+  "2338822": "Piraiba full.jpg",
+  "2369643": "Centropomus undecimalis Mexico.jpg",
+  "2389407": "Trichiurus lepturus SI.jpg",
+  "2374270": "Serra Spanish mackerel.jpg",
+  "2338786": ["https://inaturalist-open-data.s3.amazonaws.com/photos/407950958/original.jpeg", "demianlescano", "CC0"],
+  "2355378": ["https://inaturalist-open-data.s3.amazonaws.com/photos/308574344/original.jpeg", "ecovore", "CC BY 4.0"]
  },
  "culturas": {
   "abobora": "FrenchMarketPumpkinsB.jpg",
@@ -48,6 +53,9 @@
   "loureiro": "Laurus nobilis.jpg",
   "marmeleiro": "Quince.jpg",
   "groselheira": "Redcurrant.jpg",
-  "kiwi": "Kiwis 006eue.jpg"
+  "kiwi": "Kiwis 006eue.jpg",
+  "chuchu": "Chayote 1.jpg",
+  "caramboleira": "Averrhoa carambola fruits01.jpg",
+  "cajazeira": "Starr 071024-0339 Spondias mombin.jpg"
  }
 }

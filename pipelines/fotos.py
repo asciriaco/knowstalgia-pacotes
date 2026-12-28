@@ -5,6 +5,8 @@ Uso: python fotos.py            (a partir da pasta pipelines; precisa de rede)
 O ficheiro vem da Wikidata (P18, pela ligação ao GBIF, P846) ou de fotos_escolhidas.json, que ganha sempre: foi visto à mão.
 O autor e a licença vêm da API do Wikimedia Commons. Sem autor ou licença livre, a fotografia não entra.
 
+Uma escolha pode ser a lista [endereço, autor, licença] de uma fotografia do iNaturalist; a app até à 0.15 só abre as do Commons.
+
 Formato: {"versao": 1, "especies": {gbif: [ficheiro, autor, licenca]}, "culturas": {id: [ficheiro, autor, licenca]}}
 """
 import html
@@ -65,6 +67,8 @@ def creditos(ficheiros):
 
 def montar(ks, culturas, wd, escolhidas, cred):
     def foto(f):
+        if isinstance(f, list):  # do iNaturalist, que o Commons não tem: vem já com o endereço, o autor e a licença
+            return f if LIVRES.match(f[2]) else None
         autor, lic = cred.get(f, ("", ""))
         return [f, autor, lic] if f and autor and LIVRES.match(lic) else None
 
@@ -79,7 +83,7 @@ def main():
     ks, culturas = chaves(ler("pesca.json"), ler("horta.json"))
     esc = json.loads(ESCOLHIDAS.read_text(encoding="utf-8"))
     wd = wikidata(ks | {k for k in culturas.values() if k})
-    fich = {d["imagem"] for d in wd.values() if d.get("imagem")} | set(esc["especies"].values()) | set(esc["culturas"].values())
+    fich = {d["imagem"] for d in wd.values() if d.get("imagem")} | {f for f in esc["especies"].values() if isinstance(f, str)} | set(esc["culturas"].values())
     d = montar(ks, culturas, wd, esc, creditos(fich - {""}))
     (DOCS / "fotos.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"pesca {len(d['especies'])}/{len(ks)} · culturas {len(d['culturas'])}/{len(culturas)}")
