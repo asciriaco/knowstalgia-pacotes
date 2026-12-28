@@ -1,5 +1,5 @@
 # Política de Privacidade da Almanact
-Em vigor desde 24 de dezembro de 2026
+Em vigor desde 28 de dezembro de 2026
 
 A Almanact é um almanaque para o telemóvel: Sol, Lua, tempo, marés, horta, pesca e natureza em Portugal. Esta página diz que dados a app usa, para quê, e o que podes fazer com eles.
 
@@ -29,7 +29,7 @@ Para mostrar os dados, o telemóvel liga-se a estes serviços. Como em qualquer 
 - **Open-Meteo**: tempo, mar e pólen (recebe as coordenadas arredondadas) e a procura de terras (recebe o nome que escreves).
 - **IPMA** e **Autoridade Marítima Nacional**: avisos, risco de incêndio e estado das barras. Não recebem a tua posição.
 - **GitHub**: os ficheiros com as culturas, as espécies e a lei. O nome do ficheiro diz o distrito.
-- **Wikimedia Commons**: as fotografias das plantas e dos animais.
+- **Wikimedia Commons** e **iNaturalist**: as fotografias das plantas e dos animais.
 
 ## Se criares conta
 A conta é facultativa. Serve para guardares uma cópia das tuas escolhas e a teres noutro telemóvel. Guardamos:

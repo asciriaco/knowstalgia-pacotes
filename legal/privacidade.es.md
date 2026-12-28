@@ -1,5 +1,5 @@
 # Política de Privacidad de Almanact
-En vigor desde el 24 de diciembre de 2026
+En vigor desde el 28 de diciembre de 2026
 
 Almanact es un almanaque para el móvil: Sol, Luna, tiempo, mareas, huerta, pesca y naturaleza en Portugal. Esta página dice qué datos usa la app, para qué, y qué puedes hacer con ellos.
 
@@ -29,7 +29,7 @@ Para mostrar los datos, el móvil se conecta a estos servicios. Como en cualquie
 - **Open-Meteo**: tiempo, mar y polen (recibe las coordenadas redondeadas) y la búsqueda de localidades (recibe el nombre que escribes).
 - **IPMA** y **Autoridade Marítima Nacional**: avisos, riesgo de incendio y estado de las barras. No reciben tu posición.
 - **GitHub**: los ficheros con los cultivos, las especies y la ley. El nombre del fichero dice el distrito.
-- **Wikimedia Commons**: las fotografías de las plantas y los animales.
+- **Wikimedia Commons** e **iNaturalist**: las fotografías de las plantas y los animales.
 
 ## Si creas una cuenta
 La cuenta es opcional. Sirve para guardar una copia de tus elecciones y tenerla en otro móvil. Guardamos:

@@ -1,5 +1,5 @@
 # Almanact Privacy Policy
-In force since 24 December 2026
+In force since 28 December 2026
 
 Almanact is an almanac for your phone: Sun, Moon, weather, tides, garden, fishing and nature in Portugal. This page says what data the app uses, what for, and what you can do about it.
 
@@ -29,7 +29,7 @@ To show the data, the phone connects to these services. As with any internet con
 - **Open-Meteo**: weather, sea and pollen (receives the rounded coordinates) and place search (receives the name you type).
 - **IPMA** and **Autoridade Marítima Nacional**: warnings, fire risk and harbour bar status. They do not receive your position.
 - **GitHub**: the files with crops, species and the law. The file name reveals the district.
-- **Wikimedia Commons**: photographs of plants and animals.
+- **Wikimedia Commons** and **iNaturalist**: photographs of plants and animals.
 
 ## If you create an account
 The account is optional. It lets you keep a copy of your choices and have it on another phone. We store:
