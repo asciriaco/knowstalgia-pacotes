@@ -19,10 +19,12 @@ from urllib.parse import unquote
 import requests
 
 from fenologia import FILTROS
+from regioes import do_brasil
 import gbif
 from gbif import UA, Gbif
 
 LIMIAR = 10  # observações nas nossas regiões desde 2000: abaixo disto, a espécie não entra no catálogo
+LIMIAR_BR = 30  # há dez vezes mais espécies, e a lista tem de caber no que o GBIF deixa ver
 
 # (grupo, nome do táxon no GBIF, categoria) — do mais específico para o mais geral: a 1.ª que bate ganha
 GRUPOS = [
@@ -60,8 +62,13 @@ def ler_fenologia(pasta):
     return total
 
 
-def grupos(g, chaves):
-    filtros = {k: v for k, v in FILTROS.items() if k != "year"}
+def _filtros(br):
+    f = {k: v for k, v in FILTROS.items() if k != "year"}
+    return (f | {"country": "BR"}, LIMIAR_BR) if br else (f, LIMIAR)
+
+
+def grupos(g, chaves, br=False):
+    filtros, limiar = _filtros(br)
     out = {}
     for grupo, nome, rank in GRUPOS:
         m = g.get("species/match", name=nome, rank=rank, strict="true")
@@ -69,7 +76,7 @@ def grupos(g, chaves):
         if not chave_taxon or m.get("rank") != rank:
             print(f"  ⚠ sem táxon para {nome} ({rank}) — grupo {grupo} fica de fora", flush=True)
             continue
-        _, contagens = g.facetas("speciesKey", LIMIAR, taxonKey=chave_taxon, **filtros)
+        _, contagens = g.facetas("speciesKey", limiar, taxonKey=chave_taxon, **filtros)
         n = 0
         for k, _ in contagens:
             if k in chaves and k not in out:
@@ -79,18 +86,18 @@ def grupos(g, chaves):
     return out
 
 
-def iucn(g, chaves):
-    filtros = {k: v for k, v in FILTROS.items() if k != "year"}
+def iucn(g, chaves, br=False):
+    filtros, limiar = _filtros(br)
     out = {}
     for cat in IUCN:
-        _, contagens = g.facetas("speciesKey", LIMIAR, iucnRedListCategory=cat, **filtros)
+        _, contagens = g.facetas("speciesKey", limiar, iucnRedListCategory=cat, **filtros)
         for k, _ in contagens:
             if k in chaves:
                 out[k] = cat
     return out
 
 
-def wikidata(chaves):
+def wikidata(chaves, br=False):
     s = requests.Session()
     s.headers.update({"User-Agent": UA, "Accept": "application/sparql-results+json"})
     out = {}
@@ -109,7 +116,7 @@ def wikidata(chaves):
             d = out.setdefault(k, {})
             if "cientifico" in b:
                 d.setdefault("cientifico", b["cientifico"]["value"])
-            nome = (b.get("pt") or b.get("ptbr") or {}).get("value")
+            nome = ((b.get("ptbr") or b.get("pt") if br else b.get("pt") or b.get("ptbr")) or {}).get("value")
             # a Wikidata usa o nome científico como rótulo quando não há nome comum — isso não é nome português
             if nome and nome != d.get("cientifico"):
                 d.setdefault("nome", nome)
@@ -127,8 +134,9 @@ def so_grupos(pasta):
     especies = json.loads(f.read_text(encoding="utf-8"))
     g = Gbif()
     print("grupos:", flush=True)
-    gr = grupos(g, set(especies))
-    iu = iucn(g, set(especies))
+    br = do_brasil(pasta)
+    gr = grupos(g, set(especies), br)
+    iu = iucn(g, set(especies), br)
     for k, e in especies.items():
         e["grupo"], e["iucn"] = gr.get(k, "outros"), iu.get(k)
     f.write_text(json.dumps(especies, ensure_ascii=False), encoding="utf-8")
@@ -140,15 +148,17 @@ def main():
     if "--grupos" in sys.argv:
         return so_grupos(pasta)
     total = ler_fenologia(pasta)
-    chaves = {k for k, n in total.items() if n >= LIMIAR}
-    print(f"{len(total)} espécies na fenologia, {len(chaves)} com ≥ {LIMIAR} observações", flush=True)
+    br = do_brasil(pasta)
+    limiar = LIMIAR_BR if br else LIMIAR
+    chaves = {k for k, n in total.items() if n >= limiar}
+    print(f"{len(total)} espécies na fenologia, {len(chaves)} com ≥ {limiar} observações", flush=True)
     g = Gbif()
     print("grupos:", flush=True)
-    gr = grupos(g, chaves)
+    gr = grupos(g, chaves, br)
     print("IUCN:", flush=True)
-    iu = iucn(g, chaves)
+    iu = iucn(g, chaves, br)
     print("Wikidata:", flush=True)
-    wd = wikidata(chaves)
+    wd = wikidata(chaves, br)
     faltam = [k for k in chaves if "cientifico" not in wd.get(k, {})]
     print(f"nomes científicos ao GBIF: {len(faltam)}", flush=True)
     for k in faltam:

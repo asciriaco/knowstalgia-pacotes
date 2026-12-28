@@ -1,0 +1,44 @@
+name: pacotes do Brasil
+
+# À parte dos mensais: são 27 estados e muitas espécies, e a natureza de lá não muda de um mês para o outro.
+on:
+  schedule:
+    - cron: "0 4 12 1,4,7,10 *" # dia 12 de janeiro, abril, julho e outubro, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  brasil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: testes
+        working-directory: pipelines
+        run: python -m pytest -q
+      - name: fenologia (GBIF)
+        working-directory: pipelines
+        run: python -u fenologia.py ../brutos_br
+      - name: espécies (GBIF + Wikidata)
+        working-directory: pipelines
+        run: python -u especies.py ../brutos_br
+      - name: nomes do Brasil (GBIF, só as espécies novas, às pressas não)
+        working-directory: pipelines
+        run: python -u nomes.py ../brutos_br ../nomes/vernaculos_br.json 3000
+      - name: montar os pacotes
+        working-directory: pipelines
+        run: python -u montar.py ../brutos_br ../docs ../nomes/vernaculos_br.json
+      - name: publicar
+        run: |
+          git config user.name "knowstalgia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs nomes
+          git diff --cached --quiet && echo "sem alterações" && exit 0
+          git commit -m "Brasil, pacotes de $(date -u +%Y-%m)"
+          git push

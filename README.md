@@ -122,3 +122,7 @@ por agora, não-comercial. Se deixar de o ser: pedir as facetas com
 Citação: *GBIF.org (2026), consulta da API de ocorrências por facetas, filtros acima,
 https://www.gbif.org*. As consultas por facetas não geram DOI; se for preciso um DOI citável,
 faz-se um descarregamento pelo portal com os mesmos filtros.
+
+## Brasil
+`docs/regioes/br-*.json` (27 estados) fazem-se à parte, de três em três meses (`.github/workflows/brasil.yml`), com os brutos em `brutos_br/`.
+`docs/avisos/BR.json` são os contornos dos estados (IBGE, `pipelines/estados_br.py`), só para saber de qual é um sítio.

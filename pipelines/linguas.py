@@ -107,12 +107,18 @@ def mais_dito(nomes, cientifico, lingua):
     return max(votos.values(), key=lambda v: (len(v), -len(v[0]), v[0]))[0]
 
 
+def regioes_de_ca(docs):
+    """As de Portugal e da raia. As do Brasil ficam de fora: são milhares de espécies num ficheiro que toda a gente
+    descarrega; em espanhol e em inglês, lá, mostra-se o nome científico."""
+    return [f for f in (docs / "regioes").glob("*.json") if not f.name.startswith("br-")]
+
+
 def completar(docs, nomes, quantas):
     """Pergunta ao GBIF pelas espécies sem nome numa das línguas."""
     f = RAIZ / "nomes" / "linguas_gbif.json"
     vistos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     vistas, chave = {}, {}
-    for reg in (docs / "regioes").glob("*.json"):
+    for reg in regioes_de_ca(docs):
         for e in json.loads(reg.read_text(encoding="utf-8"))["especies"]:
             vistas[e[2]] = vistas.get(e[2], 0) + sum(e[6])
             chave[e[2]] = e[0]
@@ -133,7 +139,7 @@ def completar(docs, nomes, quantas):
 def cientificos(docs):
     """Todas as espécies que a app pode mostrar."""
     s = set()
-    for f in (docs / "regioes").glob("*.json"):
+    for f in regioes_de_ca(docs):
         s |= {e[2] for e in json.loads(f.read_text(encoding="utf-8"))["especies"] if e[2]}
     for e in json.loads((docs / "saberes.json").read_text(encoding="utf-8"))["especies"].values():
         s.add(e["cientifico"])

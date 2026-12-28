@@ -1,6 +1,6 @@
 """Fenologia: quantas observações de cada espécie há em cada região e mês (GBIF, desde 2000).
 
-Uso: python fenologia.py <pasta_brutos>
+Uso: python fenologia.py <pasta_brutos>      (se acabar em _br, são os estados do Brasil)
 Faz 29 regiões × 12 meses = 348 pedidos de facetas (mais 29 para confirmar o mapa de regiões),
 devagar (ver gbif.py). Retoma onde parou: as regiões já descarregadas não se repetem.
 
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from gbif import Gbif
-from regioes import TODAS, confirmar, filtro
+from regioes import BRASIL, TODAS, confirmar, do_brasil, filtro
 
 FILTROS = {
     "country": ["PT", "ES"],
@@ -28,15 +28,17 @@ def main():
     pasta = Path(sys.argv[1])
     pasta.mkdir(parents=True, exist_ok=True)
     g = Gbif()
-    confirmar(g)
+    br = do_brasil(pasta)
+    regioes = BRASIL if br else TODAS
+    confirmar(g, regioes)
     print("mapa de regiões confirmado", flush=True)
-    for gid, (slug, nome) in TODAS.items():
+    for gid, (slug, nome) in regioes.items():
         destino = pasta / f"fenologia_{slug}.json"
         if destino.exists():
             continue
         meses = {}
         for m in range(1, 13):
-            total, contagens = g.facetas("speciesKey", month=m, **{**FILTROS, **filtro(gid)})
+            total, contagens = g.facetas("speciesKey", 2 if br else 1, month=m, **{**FILTROS, **filtro(gid)})
             meses[m] = {"total": total, "especies": {k: n for k, n in contagens}}
         destino.write_text(json.dumps({"regiao": slug, "nome": nome, "gadm": gid, "filtros": {**FILTROS, **filtro(gid)},
                                        "obtido": datetime.date.today().isoformat(), "meses": meses}),

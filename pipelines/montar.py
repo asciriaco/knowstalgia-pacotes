@@ -16,8 +16,12 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote  # especies.json antigos têm o nome do ficheiro do Commons codificado
 
+from regioes import do_brasil
+
+MAXIMO_BR = 3000  # espécies por estado do Brasil: São Paulo passava das 7000, e a app não precisa das mais raras
 LIMIAR_REGIAO = 5  # observações da espécie na região (todos os meses) para entrar no pacote
 MINIMO_ESPECIES = 500  # abaixo disto numa região, os dados vieram estragados
+MINIMO_BR = 300  # Sergipe, o estado com menos registos, tem 484
 FONTES = ("Observações: GBIF.org (CC BY 4.0 / CC0 / CC BY-NC, por registo; uso não-comercial). "
           "Nomes e fotografias: Wikidata (CC0) e Wikimedia Commons (licença de cada ficheiro).")
 
@@ -72,28 +76,35 @@ def main():
             e["nome"] = nome_portugues(e.get("nome"), e.get("cientifico"))
             if not e.get("nome") and vern.get(k):
                 e["nome"] = vern[k]
-    # a Wikidata e o GBIF erram às vezes («caneleiro» para o sabugueiro): a correção, com fonte, ganha
-    for k, c in carregar_corrigidos(Path(__file__).resolve().parents[1] / "nomes" / "corrigidos.json").items():
+    br = do_brasil(brutos)
+    minimo = MINIMO_BR if br else MINIMO_ESPECIES
+    # a Wikidata e o GBIF erram às vezes («caneleiro» para o sabugueiro): a correção, com fonte, ganha. Só os nomes de cá.
+    for k, c in {}.items() if br else carregar_corrigidos(Path(__file__).resolve().parents[1] / "nomes" / "corrigidos.json").items():
         if k in especies:
             especies[k]["nome"] = c["nome"]
     print(f"{sum(1 for e in especies.values() if e.get('nome'))} de {len(especies)} espécies com nome português",
           flush=True)
     (docs / "regioes").mkdir(parents=True, exist_ok=True)
-    indice = []
+    # o índice é um só: ficam as regiões que não são desta corrida (Portugal e a raia, ou o Brasil)
+    antigo = docs / "indice.json"
+    indice = [r for r in (json.loads(antigo.read_text(encoding="utf-8"))["regioes"] if antigo.exists() else [])
+              if r["regiao"].startswith("br-") != br]
     for f in sorted(brutos.glob("fenologia_*.json")):
         feno = json.loads(f.read_text(encoding="utf-8"))
         p = pacote_regiao(feno, especies)
+        if br:
+            p["especies"] = p["especies"][:MAXIMO_BR]
         # a região mais pobre (Viseu) tem milhares de espécies: muito menos é o GBIF a falhar, não a natureza.
         # Falha alto em vez de publicar um pacote vazio por cima do bom.
-        if len(p["especies"]) < MINIMO_ESPECIES:
-            raise SystemExit(f"{p['nome']}: só {len(p['especies'])} espécies — abaixo de {MINIMO_ESPECIES}, nada publicado")
+        if len(p["especies"]) < minimo:
+            raise SystemExit(f"{p['nome']}: só {len(p['especies'])} espécies — abaixo de {minimo}, nada publicado")
         destino = docs / "regioes" / f"{p['regiao']}.json"
         destino.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         tam = destino.stat().st_size
         indice.append({"regiao": p["regiao"], "nome": p["nome"], "especies": len(p["especies"]), "bytes": tam})
         print(f"{p['nome']:18} {len(p['especies']):5} espécies · {tam / 1024:6.0f} KB", flush=True)
     (docs / "indice.json").write_text(json.dumps(
-        {"versao": 1, "gerado": datetime.date.today().isoformat(), "fontes": FONTES, "regioes": indice},
+        {"versao": 1, "gerado": datetime.date.today().isoformat(), "fontes": FONTES, "regioes": sorted(indice, key=lambda r: r["regiao"])},
         ensure_ascii=False, indent=1), encoding="utf-8")
     (docs / ".nojekyll").write_text("", encoding="utf-8")
 

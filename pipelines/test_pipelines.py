@@ -150,7 +150,9 @@ def test_zonas_de_aviso_cobrem_os_sitios_conhecidos():
         assert z["ES849"]["mar"] == 1
     fr = json.loads((docs / "FR.json").read_text(encoding="utf-8"))["zonas"]
     assert [q["n"] for q in fr.values() if any(dentro(a, 45.76, 4.84) for a in q["p"])] == ["rhone"]
-    assert {f.stem for f in docs.glob("*.json")} == set(PAISES)
+    assert {f.stem for f in docs.glob("*.json")} == set(PAISES) | {"BR"}  # os estados do Brasil (estados_br.py)
+    br = json.loads((docs / "BR.json").read_text(encoding="utf-8"))["zonas"]
+    assert [c for c, q in br.items() if any(dentro(a, -23.55, -46.63) for a in q["p"])] == ["br-sp"] and len(br) == 27
 
 
 def test_facetas_vem_todas_pagina_a_pagina(monkeypatch):
@@ -196,3 +198,19 @@ def test_wikidata_cortada_a_meio():
     s = S()
     assert len(gbif.wikidata(s, lambda lote: lote, list("abcdefg"), espera=0)) == 7
     assert "".join(q for q in map("".join, s.pedidos) if len(q) <= 2) == "abcdefg"
+
+
+def test_brasil_a_parte(tmp_path):
+    from montar import MAXIMO_BR
+    from regioes import BRASIL, do_brasil, filtro
+    assert do_brasil("../brutos_br") and do_brasil("../brutos_br/") and not do_brasil("../brutos")
+    assert filtro("BRA.25_1") == {"country": "BR", "gadmLevel1Gid": "BRA.25_1"} and BRASIL["BRA.25_1"] == ("br-sp", "São Paulo")
+    assert len({s for s, _ in BRASIL.values()}) == 27 and MAXIMO_BR >= 1000
+
+
+def test_as_listas_do_brasil_ficam_fora_das_linguas(tmp_path):
+    from linguas import regioes_de_ca
+    (tmp_path / "regioes").mkdir()
+    for n in ("lisboa", "br-sp"):
+        (tmp_path / "regioes" / f"{n}.json").write_text("{}", encoding="utf-8")
+    assert [f.stem for f in regioes_de_ca(tmp_path)] == ["lisboa"]

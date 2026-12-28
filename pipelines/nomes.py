@@ -1,7 +1,7 @@
 """Nomes portugueses para as espécies que a Wikidata deixou sem nome: os nomes vernáculos do GBIF
 (Catalogue of Life, EUNIS, ITIS…), um pedido por espécie, das mais observadas para as menos.
 
-Uso: python nomes.py <pasta_brutos> <ficheiro_cache>
+Uso: python nomes.py <pasta_brutos> <ficheiro_cache> [quantas perguntar, no máximo]
 
 O cache (chave GBIF → nome, ou null quando não há) fica no repositório: os nomes não mudam de mês para
 mês, por isso cada actualização só pergunta pelas espécies novas. Grava de 100 em 100 e retoma onde parou.
@@ -13,9 +13,12 @@ from collections import defaultdict
 from pathlib import Path
 
 from gbif import Gbif
+from regioes import do_brasil
 
 # A EUNIS é a base europeia: português de Portugal («toutinegra», não «felosa-de-cabeça-preta» do Brasil)
 PESO_FONTE = {"EUNIS": 3}
+# e no Brasil, as listas de lá
+PESO_FONTE_BR = {"Braz": 3, "Bras": 3}
 
 
 def _norm(s):
@@ -23,7 +26,7 @@ def _norm(s):
     return "-".join(s.replace("-", " ").split())
 
 
-def escolher(vernaculos, cientifico):
+def escolher(vernaculos, cientifico, pesos=PESO_FONTE):
     """O nome português mais apoiado pelas fontes; None se não houver nenhum que preste."""
     pontos, formas = defaultdict(float), defaultdict(list)
     genero = (cientifico or "").split(" ")[0].lower()
@@ -35,7 +38,7 @@ def escolher(vernaculos, cientifico):
             continue  # vazio, ou é o nome científico disfarçado
         n = _norm(nome)
         fonte = v.get("source") or ""
-        pontos[n] += 1 + sum(p for f, p in PESO_FONTE.items() if f in fonte)
+        pontos[n] += 1 + sum(p for f, p in pesos.items() if f in fonte)
         formas[n].append(nome)
     if not pontos:
         return None
@@ -52,13 +55,16 @@ def main():
     from montar import nome_portugues  # um rótulo da Wikidata que é só o científico ou o género não é nome
     for e in especies.values():
         e["nome"] = nome_portugues(e.get("nome"), e.get("cientifico"))
-    faltam =sorted((k for k, e in especies.items() if not e["nome"] and k not in cache),
+    faltam = sorted((k for k, e in especies.items() if not e["nome"] and k not in cache),
                     key=lambda k: -especies[k]["observacoes"])
+    if len(sys.argv) > 3:
+        faltam = faltam[:int(sys.argv[3])]
+    pesos = PESO_FONTE_BR if do_brasil(brutos) else PESO_FONTE
     print(f"{len(faltam)} espécies por perguntar ({len(cache)} já no cache)", flush=True)
     g = Gbif()
     for i, k in enumerate(faltam, 1):
         j = g.get(f"species/{k}/vernacularNames", limit=300)
-        cache[k] = escolher(j.get("results", []), especies[k]["cientifico"])
+        cache[k] = escolher(j.get("results", []), especies[k]["cientifico"], pesos)
         if i % 100 == 0 or i == len(faltam):
             cache_f.parent.mkdir(parents=True, exist_ok=True)
             cache_f.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")

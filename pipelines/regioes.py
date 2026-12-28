@@ -2,6 +2,8 @@
 nível 1 que o GBIF usa (ordem alfabética do GADM — confirmada contra o GBIF por `confirmar()`), e as nove
 províncias espanholas da Galiza e da raia (GADM nível 2), para quem está do outro lado da fronteira."""
 
+import unicodedata
+
 REGIOES = {
     "PRT.1_1": ("aveiro", "Aveiro"),
     "PRT.2_1": ("acores", "Açores"),
@@ -38,9 +40,25 @@ RAIA = {
 }
 TODAS = {**REGIOES, **RAIA}
 
+# Os 26 estados do Brasil e o Distrito Federal (GADM nível 1; o Mato Grosso do Sul vem antes do Mato Grosso)
+BRASIL = {f"BRA.{i}_1": x for i, x in enumerate([
+    ("br-ac", "Acre"), ("br-al", "Alagoas"), ("br-ap", "Amapá"), ("br-am", "Amazonas"), ("br-ba", "Bahia"), ("br-ce", "Ceará"),
+    ("br-df", "Distrito Federal"), ("br-es", "Espírito Santo"), ("br-go", "Goiás"), ("br-ma", "Maranhão"),
+    ("br-ms", "Mato Grosso do Sul"), ("br-mt", "Mato Grosso"), ("br-mg", "Minas Gerais"), ("br-pa", "Pará"), ("br-pb", "Paraíba"),
+    ("br-pr", "Paraná"), ("br-pe", "Pernambuco"), ("br-pi", "Piauí"), ("br-rj", "Rio de Janeiro"), ("br-rn", "Rio Grande do Norte"),
+    ("br-rs", "Rio Grande do Sul"), ("br-ro", "Rondônia"), ("br-rr", "Roraima"), ("br-sc", "Santa Catarina"), ("br-sp", "São Paulo"),
+    ("br-se", "Sergipe"), ("br-to", "Tocantins")], 1)}
+
+
+def do_brasil(pasta):
+    """Os dados do Brasil vivem numa pasta à parte (`brutos_br`), com nomes e limiares próprios."""
+    return str(pasta).rstrip("/\\").endswith("_br")
+
 
 def filtro(gid):
     """O que o GBIF precisa para pedir só uma região."""
+    if gid in BRASIL:
+        return {"country": "BR", "gadmLevel1Gid": gid}
     return {"country": "ES", "gadmLevel2Gid": gid} if gid in RAIA else {"country": "PT", "gadmLevel1Gid": gid}
 
 
@@ -49,13 +67,17 @@ _GADM = {"Azores": "Açores", "Braganca": "Bragança", "Evora": "Évora", "Santa
          "Setubal": "Setúbal", "Madeira": "Madeira", "A Coruña": "Corunha"}
 
 
-def confirmar(gbif):
+def sem_acentos(s):
+    return unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode()
+
+
+def confirmar(gbif, regioes=TODAS):
     """Confirma, com um registo de cada região, que o código GADM corresponde ao distrito esperado."""
     erros = []
-    for gid, (_, nome) in TODAS.items():
+    for gid, (_, nome) in regioes.items():
         j = gbif.get("occurrence/search", **filtro(gid), limit=1)
         lido = j["results"][0]["gadm"]["level2" if gid in RAIA else "level1"]["name"]
-        if _GADM.get(lido, lido) != nome:
+        if sem_acentos(_GADM.get(lido, lido)) != sem_acentos(nome):
             erros.append(f"{gid}: GBIF diz {lido!r}, esperava {nome!r}")
     if erros:
         raise AssertionError("mapa de regiões errado:\n" + "\n".join(erros))
