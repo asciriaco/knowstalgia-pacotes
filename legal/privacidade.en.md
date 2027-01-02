@@ -1,5 +1,5 @@
 # Almanact Privacy Policy
-In force since 28 December 2026
+In force since 2 January 2027
 
 Almanact is an almanac for your phone: Sun, Moon, weather, tides, garden, fishing and nature in Portugal. This page says what data the app uses, what for, and what you can do about it.
 
@@ -16,6 +16,8 @@ The data controller is Almanact. For any privacy matter, write to [appalmanact@g
 - The places you choose, crops, sowings, plots, diary, alerts and settings.
 - The diary photographs. The app only receives the ones you pick or take, and never sends them to us.
 - The last known position, so the app opens faster.
+
+If you use Almanact in the browser (on an iPhone, for example), this is stored in the browser itself and is erased when you clear the site data. That version has no diary photographs, and GitHub delivers the page.
 
 If Android backup is on, Google may keep some of this data in your own Google account. You control that in your phone settings.
 

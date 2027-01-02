@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <base href="/knowstalgia-pacotes/app/">
+  <meta charset="UTF-8">
+  <title>Almanact</title>
+  <meta name="description" content="O almanaque do teu sítio: Sol, Lua, marés, tempo, horta e pesca.">
+  <meta name="theme-color" content="#F8F6F0">
+  <meta property="og:title" content="Almanact">
+  <meta property="og:description" content="O almanaque do teu sítio: Sol, Lua, marés, tempo, horta e pesca.">
+  <meta property="og:type" content="website">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Almanact">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #F8F6F0; font-family: system-ui, sans-serif; color: #283844; }
+    #espera { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; font-size: 17px; }
+    #espera img { width: 96px; border-radius: 22px; }
+    #instalar { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); max-width: 440px; margin: auto;
+      background: #283844; color: #F8F6F0; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.4; box-shadow: 0 4px 18px #0005; }
+    #instalar[hidden] { display: none; }
+    #instalar button { display: block; margin: 8px 0 0 auto; padding: 8px 16px; border: 0; border-radius: 10px; background: #F1C069; color: #283844; font: inherit; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="espera"><img src="icons/Icon-192.png" alt=""><span id="espera-texto">A abrir a Almanact…</span></div>
+  <div id="instalar" role="note" hidden><span></span><button type="button"></button></div>
+  <script>
+    (function () {
+      var l = (navigator.language || 'pt').slice(0, 2), t = {
+        pt: ['A abrir a Almanact…', 'Para ficar como uma app e não perderes o que guardas: toca em Partilhar e escolhe «Adicionar ao ecrã principal».', 'Percebi', 'Não consegui abrir a app. Vê a ligação à internet e tenta outra vez.'],
+        es: ['Abriendo Almanact…', 'Para tenerla como una app y no perder lo que guardas: toca Compartir y elige «Añadir a pantalla de inicio».', 'Entendido', 'No he podido abrir la app. Comprueba la conexión a internet e inténtalo de nuevo.'],
+        en: ['Opening Almanact…', 'To keep it as an app and not lose what you save: tap Share and choose “Add to Home Screen”.', 'Got it', 'Could not open the app. Check your internet connection and try again.']
+      };
+      t = t[l] || t.en;
+      var espera = document.getElementById('espera'), texto = document.getElementById('espera-texto');
+      texto.textContent = t[0];
+      var falhou = setTimeout(function () { texto.textContent = t[3]; }, 60000);
+      addEventListener('flutter-first-frame', function () {
+        clearTimeout(falhou);
+        espera.remove();
+        // o Safari apaga o que um site guarda ao fim de uns dias sem visitas; no ecrã principal não
+        var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var visto = false;
+        try { visto = localStorage.getItem('instalar_visto') === '1'; } catch (e) {}
+        if (!iphone || navigator.standalone || visto) return;
+        var c = document.getElementById('instalar');
+        c.firstChild.textContent = t[1];
+        c.lastChild.textContent = t[2];
+        c.lastChild.onclick = function () { c.hidden = true; try { localStorage.setItem('instalar_visto', '1'); } catch (e) {} };
+        // só depois dos cartões de boas-vindas, para não os tapar
+        (function mostrar() {
+          var pronto = false;
+          try { pronto = localStorage.getItem('flutter.apresentacao') === 'true'; } catch (e) {}
+          pronto ? setTimeout(function () { c.hidden = false; }, 4000) : setTimeout(mostrar, 2000);
+        })();
+      });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

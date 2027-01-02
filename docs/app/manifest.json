@@ -1,0 +1,35 @@
+{
+    "name": "Almanact",
+    "short_name": "Almanact",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F8F6F0",
+    "theme_color": "#F8F6F0",
+    "description": "O almanaque do teu sítio: Sol, Lua, marés, tempo, horta e pesca.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

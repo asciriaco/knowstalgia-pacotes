@@ -1,5 +1,5 @@
 # Política de Privacidade da Almanact
-Em vigor desde 28 de dezembro de 2026
+Em vigor desde 2 de janeiro de 2027
 
 A Almanact é um almanaque para o telemóvel: Sol, Lua, tempo, marés, horta, pesca e natureza em Portugal. Esta página diz que dados a app usa, para quê, e o que podes fazer com eles.
 
@@ -16,6 +16,8 @@ O responsável pelo tratamento dos dados é a Almanact. Para qualquer assunto de
 - Os sítios que escolhes, as culturas, as sementeiras, as parcelas, o diário, os alertas e as definições.
 - As fotografias do diário. A app só recebe as que escolheres ou tirares, e nunca as envia para nós.
 - A última posição conhecida, para a app abrir mais depressa.
+
+Se usares a Almanact no navegador (no iPhone, por exemplo), isto fica guardado no próprio navegador, e apaga-se quando limpares os dados do site. Nessa versão não há fotografias no diário, e é o GitHub que entrega a página.
 
 Se tiveres ligada a cópia de segurança do Android, a Google pode guardar parte destes dados na tua própria conta Google. Isso controla-se nas definições do telemóvel.
 
